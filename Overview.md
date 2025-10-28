@@ -20,7 +20,8 @@ By integrating event browsing, in-app group chats, and calendar management into 
 - Streamline planning and coordination with peers.
 - Encourage shared experiences through social event organization.
 
-## Brief description: Eventure is a mobile app that helps users discover local events tailored to their interests and easily add them to an interactive calendar. Each event includes a built-in group chat, allowing attendees to plan logistics, share updates, and connect before and after the event.
+## Brief description
+Eventure is a mobile app that helps users discover local events tailored to their interests and easily add them to an interactive calendar. Each event includes a built-in group chat, allowing attendees to plan logistics, share updates, and connect before and after the event.
 
 The app is designed for college students and young professionals seeking a simple way to find things to do, stay socially active, and coordinate with their circles — all from one place.
 
