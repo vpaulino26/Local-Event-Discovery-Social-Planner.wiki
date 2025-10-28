@@ -36,7 +36,7 @@ The app is designed for college students and young professionals seeking a simpl
 - **Frontend**: Dart / Flutter (developed in FlutterFlow)
 - **Backend & Database**: Firebase (Firestore, Authentication, Storage, Analytics)
 - **APIs & Integrations**:
--- Google Calendar API (for syncing and managing user calendars)
--- Ticketmaster API (for event data and recommendations)
+  - Google Calendar API (for syncing and managing user calendars)
+  - Ticketmaster API (for event data and recommendations)
 - **Design & Prototyping**: Figma
 - **Analytics**: Firebase Analytics + Google Analytics for event tracking, user engagement, and A/B testing
