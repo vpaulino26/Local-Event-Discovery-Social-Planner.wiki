@@ -9,6 +9,9 @@
 
 # Welcome to the Architecture page
 
+<img width="1497" height="999" alt="image" src="https://github.com/user-attachments/assets/42932e56-1cc5-40b9-9a00-ca7d77d9c1a6" />
+Above is a photo displaying the architecture flow of our project
+
 ## Purpose
 
 This page documents the technical architecture of Eventure and explains how the frontend, backend, and external services interact to support event discovery and social planning.
