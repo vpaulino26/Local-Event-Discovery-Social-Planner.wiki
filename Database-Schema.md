@@ -111,3 +111,26 @@ This collection is used to:
 - The schema is designed to support real-time updates and social interactions
 
 ---
+
+## 🧾 JSON Schema
+{
+  "collection": "users", 
+  "document": { 
+    "uid": "string", 
+    "email": "string", 
+    "display_name": "string", 
+    "name": "string", 
+    "photo_url": "string", 
+    "created_time": "datetime", 
+    "phone_number": "string", 
+    "date_of_birth": "datetime", 
+    "city": "string", 
+    "state": "string", 
+    "interests": ["string"], 
+    "event_radius": "number", 
+    "eventDate": "datetime", 
+    "friends": ["ref:users"], 
+    "outgoingRequests": ["ref:users"], 
+    "incomingRequests": ["ref:users"] 
+  }
+}
