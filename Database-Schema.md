@@ -25,6 +25,8 @@ The Firestore database is organized around user profiles, events, and social int
 ---
 
 ## 📁 Collections and Documents
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/667cddd3-0e2f-473f-b8f3-ff7400895cd4" />
+
 
 ### `users`
 
