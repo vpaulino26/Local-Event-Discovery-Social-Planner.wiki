@@ -9,83 +9,26 @@
 
 # Welcome to the Architecture page
 
-Purpose
+## Purpose
 
-This page describes the technical architecture of Eventure, including the frontend, backend, and how data flows between services.
+This page documents the technical architecture of Eventure and explains how the frontend, backend, and external services interact to support event discovery and social planning.
 
-System Overview
+## System Overview
 
-Eventure is a full-stack event discovery and social planning application built using FlutterFlow and Firebase. The frontend is responsible for user interaction, navigation, and UI rendering, while Firebase provides authentication, data storage, file storage, and backend services. External event data is retrieved through third-party APIs and processed securely before being displayed in the app.
+Eventure is a full-stack application built with FlutterFlow on the frontend and Firebase on the backend. FlutterFlow is responsible for all user interface rendering, navigation between screens, and basic client-side state. Firebase provides authentication, persistent data storage, file storage, and backend execution for secure API calls. External event providers supply public event data, which is processed server-side before being displayed to users.
 
-High-Level Architecture
+## Frontend Architecture
 
-Eventure follows a client–server architecture consisting of:
+The frontend is implemented using FlutterFlow, which generates Flutter/Dart code. The application is structured around page-based navigation with reusable components. Core pages include authentication, profile onboarding, event discovery, event details, calendar views, friends, and settings. Reusable components such as calendar widgets, daily event lists, preference editors, and event creation forms are shared across pages to reduce duplication and maintain consistent UI behavior.
 
-Client: FlutterFlow application (Flutter/Dart)
+Frontend logic is primarily declarative, with FlutterFlow actions handling navigation, Firestore reads and writes, and Cloud Function calls. Local component state is used for temporary UI interactions such as selected dates, sliders, and form inputs.
 
-Backend: Firebase platform
+## Backend Architecture
 
-External Services: Third-party event APIs (e.g., Ticketmaster)
+Firebase Authentication manages user identity and session state using email/password and Google sign-in. Firestore acts as the primary database for storing user profiles, preferences, friend relationships, and community-created events. Firebase Storage is used to store user-uploaded images such as profile photos and event images, with download URLs referenced in Firestore documents.
 
-Core Components
-Frontend (FlutterFlow)
+Firebase Cloud Functions are used to securely interact with third-party APIs. These functions encapsulate all external API logic and prevent sensitive API keys from being exposed to the client. Cloud Functions also normalize external API responses into a consistent structure that can be easily consumed by FlutterFlow.
 
-Page-based UI architecture
+## Data Flow
 
-Reusable components (Calendar, DailyEventsList, AddEvent, EditPreferences)
-
-Handles navigation, form validation, and UI state
-
-Communicates with Firebase services and Cloud Functions
-
-Firebase Authentication
-
-Email/password authentication
-
-Google sign-in
-
-Provides secure user identity across the application
-
-Firestore Database
-
-Stores user profiles and preferences
-
-Stores friend relationships and requests
-
-Stores user-created community events
-
-Supports real-time updates where applicable
-
-Firebase Storage
-
-Stores uploaded images (profile photos, event images)
-
-Image URLs are saved in Firestore documents
-
-Cloud Functions
-
-Securely call third-party event APIs
-
-Keep API keys hidden from the client
-
-Normalize external API responses into a consistent format for FlutterFlow
-
-External APIs
-
-Ticketmaster API for public event discovery
-
-Additional APIs can be added as the app expands
-
-Data Flow Summary
-
-User authenticates using Firebase Authentication.
-
-User preferences (location, radius, interests) are saved in Firestore.
-
-The frontend requests events through Cloud Functions.
-
-Cloud Functions fetch data from third-party APIs and normalize responses.
-
-Event data is returned to the FlutterFlow app and displayed.
-
-User-generated content (profile edits, community events) is saved directly to Firestore.
+When a user logs in, their profile and preferences are loaded from Firestore. These preferences are then used to request event data through Cloud Functions. Cloud Functions query external APIs, transform the results, and return normalized event objects to the client. User actions such as editing profiles, updating preferences, creating community events, or adding events to a calendar write data back to Firestore, enabling persistence and cross-page consistency.
